@@ -1,0 +1,6 @@
+{
+  "name": "Mausam",
+  "description": "Live weather forecasts, 24-hour temperature curves, 7-day outlooks, and air quality monitoring across Pakistan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

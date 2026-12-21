@@ -1,0 +1,96 @@
+{
+  "entities": {
+    "UserPreferences": {
+      "title": "UserPreferences",
+      "description": "Cloud-synced weather preferences and selected city for a Mausam user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID owning this preferences document."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Optional user display name."
+        },
+        "selectedCityId": {
+          "type": "string",
+          "description": "Currently selected Pakistani city identifier."
+        },
+        "temperatureUnit": {
+          "type": "string",
+          "enum": ["CELSIUS", "FAHRENHEIT"],
+          "description": "Preferred temperature display unit."
+        },
+        "windUnit": {
+          "type": "string",
+          "enum": ["KMH", "MPH"],
+          "description": "Preferred wind speed display unit."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp() when created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp() when last updated."
+        }
+      },
+      "required": ["userId", "selectedCityId", "temperatureUnit", "windUnit", "createdAt", "updatedAt"]
+    },
+    "PinnedCity": {
+      "title": "PinnedCity",
+      "description": "A Pakistani city pinned by the user for quick cross-device weather tracking.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID owning this pinned city."
+        },
+        "cityName": {
+          "type": "string",
+          "description": "Display name of the city."
+        },
+        "urduName": {
+          "type": "string",
+          "description": "Optional Urdu name or district label."
+        },
+        "province": {
+          "type": "string",
+          "description": "Province or territory in Pakistan."
+        },
+        "latitude": {
+          "type": "number",
+          "description": "Geographic latitude."
+        },
+        "longitude": {
+          "type": "number",
+          "description": "Geographic longitude."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp() when pinned."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp() when updated."
+        }
+      },
+      "required": ["userId", "cityName", "province", "latitude", "longitude", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPreferences" },
+      "description": "Per-user cloud-synced weather unit preferences and selected Pakistani city."
+    },
+    "/users/{userId}/pinnedCities/{cityId}": {
+      "schema": { "$ref": "#/entities/PinnedCity" },
+      "description": "Per-user cloud-synced list of pinned Pakistani cities."
+    }
+  }
+}
